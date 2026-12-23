@@ -318,6 +318,7 @@ html.js.motore-ko #nomotore{display:block}
   <div class="meta-row">
     <span class="meta-chip"><strong>Fonte</strong> 2024 ESC Guidelines for the management of chronic coronary syndromes · Eur Heart J 2024;45:3415–3537</span>
     <span class="meta-chip"><strong>Da</strong> Fig. 11 (p. 3463) · Tab. 8 (p. 3464) · Rec. Table 17 (pp. 3465–3466) · Suppl. Tab. S1–S3 (pp. 8–9)</span>
+    <span class="meta-chip"><strong>Rene</strong> schede tecniche, citate per principio attivo, 23/12/2026</span>
     <span class="meta-chip"><strong>Per</strong> CCS e PCI con stent non complicata</span>
   </div>
 </header>
@@ -471,7 +472,7 @@ html.js.motore-ko #nomotore{display:block}
 
 <div class="foot">
   <strong>Fonte.</strong> Vrints C, Andreotti F, Koskinas KC, Rossello X, et al. <em>2024 ESC Guidelines for the management of chronic coronary syndromes.</em> Eur Heart J 2024;45:3415–3537 — Fig. 11 (p. 3463, letta colonna per colonna sull'immagine), Tab. 8 (p. 3464), § 4.3.1 (pp. 3460–3465), Recommendation Table 17 con le note c, d, e (pp. 3465–3466), Recommendation Table 26 (p. 3488); Supplementary data, Tab. S1, S2, S3 (pp. 8–9). Testo riformulato, nessun passo della fonte riprodotto.<br><br>
-  <strong>Strumento personale di studio e consultazione:</strong> non è un dispositivo medico validato e <strong>non sostituisce il giudizio clinico né la scheda tecnica</strong>. Ogni numero mostrato viene dalla linea guida, con la pagina accanto; dove la linea guida non dice, lo strumento lo scrive — <span class="verif">DA VERIFICARE</span> — e non inventa. La fonte non pubblica l'aggiustamento renale di nessun antitrombotico.
+  <strong>Strumento personale di studio e consultazione:</strong> non è un dispositivo medico validato e <strong>non sostituisce il giudizio clinico né la scheda tecnica</strong>. Ogni numero mostrato viene dalla linea guida, con la pagina accanto; dove la linea guida non dice, lo strumento lo scrive — <span class="verif">DA VERIFICARE</span> — e non inventa. La linea guida non pubblica l'aggiustamento renale di nessun antitrombotico: la colonna Rene viene dalle <strong>schede tecniche</strong> di acido acetilsalicilico, clopidogrel, prasugrel, ticagrelor, rivaroxaban 2,5 mg (AIFA, rilette il 23/12/2026) e warfarin.
 </div>
 
 </div>
@@ -941,23 +942,31 @@ html.js.motore-ko #nomotore{display:block}
   }
 
   /* Dosi e rene. Carico e mantenimento: Suppl. Tab. S1, p. 8; Fig. 11,
-     p. 3463; Rec. Table 17, pp. 3465–3466. Il rene la fonte non lo da' per
-     nessuna molecola: ogni riga lo dichiara. */
+     p. 3463; Rec. Table 17, pp. 3465–3466. Il rene la linea guida non lo da'
+     per nessuna molecola: viene dalle schede tecniche, rilette il 23/12/2026
+     (decisione del medico dello stesso giorno, _verifica.md del capitolo):
+     acido acetilsalicilico 4.3 «grave insufficienza renale» senza soglia
+     (lettura nostra: <30) e 4.4; clopidogrel 4.2, 4.4; prasugrel 4.2, 4.4;
+     ticagrelor 4.2, 4.4, 5.2; rivaroxaban 2,5 mg 4.2, 4.4, 5.2; warfarin
+     4.2, 4.4. La dose dei DOAC col rene sta nel Tool OAC FA. */
   function righeDosi(s, r) {
-    var RENE = "la fonte non lo indica — " + VERIF;
+    function sch(m, p) { return ' <span class="pg">scheda tecnica di ' + m + ", " + p + "</span>"; }
+    var sotto30 = s.egfr !== null && s.egfr < 30, sotto15 = s.egfr !== null && s.egfr < 15;
+    var qui = function (t) { return " <b>Con l'eGFR inserito, " + nf(s.egfr) + ": " + t + ".</b>"; };
+    var OACFA = "la dose secondo il rene non è in questa linea guida: è nel <b>Tool OAC FA</b>, con i criteri di ogni molecola";
     var DOAC_CABG = "; prima di un CABG si sospende 1–2 giorni prima, secondo molecola e funzione renale (p. 3465) — i giorni per fascia di clearance non sono dati";
     var R = {
-      A:   ["Acido acetilsalicilico", "150–300 mg (Suppl. Tab. S1, p. 8)", "75–100 mg 1×/die (Rec. Table 17, p. 3465); la Fig. 11 scrive 100 mg", RENE],
-      C:   ["Clopidogrel", "300–600 mg (Suppl. Tab. S1, p. 8)", "75 mg 1×/die (Fig. 11, p. 3463)", RENE],
-      P:   ["Prasugrel", "60 mg (Suppl. Tab. S1, p. 8)", "10 mg 1×/die; 5 mg se &lt;60 kg o ≥75 anni (Fig. 11 nota b, p. 3463) — qui: " + prasugrel(s).t, RENE + "; la dose cambia con età e peso, non col rene"],
-      T:   ["Ticagrelor", "180 mg (Suppl. Tab. S1, p. 8)", "90 mg ×2/die nella DAPT e in monoterapia · 60 mg ×2/die nella terapia estesa (Fig. 11, p. 3463)", RENE],
-      R25: ["Rivaroxaban, dose vascolare", "la fonte non ne indica", "2,5 mg ×2/die, con acido acetilsalicilico (Fig. 11, p. 3463; Tab. 8, p. 3464)", RENE],
-      rivaroxaban: ["Rivaroxaban", "la fonte non ne indica", "20 mg 1×/die; 15 mg 1×/die se il timore del sanguinamento prevale, per la durata dell'antiaggregante, IIa B (p. 3466)", "dose per funzione renale: la fonte non la dà — " + VERIF + ". Cita 15 o 10 mg «secondo la clearance» solo come schema di un trial, senza soglie (p. 3465); 15 invece di 20 mg è scelto per il rischio emorragico, non per il rene" + DOAC_CABG],
-      dabigatran:  ["Dabigatran", "la fonte non ne indica", "150 mg ×2/die; 110 mg ×2/die se il timore del sanguinamento prevale, per la durata dell'antiaggregante, IIa B (p. 3466)", RENE + "; 110 invece di 150 mg è scelto per il rischio emorragico, non per il rene" + DOAC_CABG],
-      apixaban:    ["Apixaban", "la fonte non ne indica", "dose terapeutica della FA: la fonte non la riporta — " + VERIF, RENE + DOAC_CABG],
-      edoxaban:    ["Edoxaban", "la fonte non ne indica", "dose terapeutica della FA: la fonte non la riporta — " + VERIF, RENE + DOAC_CABG],
-      doac:        ["DOAC", "—", "scegli la molecola al passo 1", RENE + DOAC_CABG],
-      avk:         ["AVK", "non pertinente", "guidata dall'INR: con gli antiaggreganti nella parte bassa dell'intervallo e tempo in range &gt;70%, IIa B (p. 3466); l'intervallo per l'indicazione: " + VERIF, RENE]
+      A:   ["Acido acetilsalicilico", "150–300 mg (Suppl. Tab. S1, p. 8)", "75–100 mg 1×/die (Rec. Table 17, p. 3465); la Fig. 11 scrive 100 mg", "<b>controindicato nella grave insufficienza renale</b>, senza una soglia nella scheda (lettura nostra: sotto 30); sotto 60 cautela" + sch("acido acetilsalicilico", "4.3, 4.4") + "; la linea guida non ne parla" + (sotto30 ? "." + qui("decide il centro") : "")],
+      C:   ["Clopidogrel", "300–600 mg (Suppl. Tab. S1, p. 8)", "75 mg 1×/die (Fig. 11, p. 3463)", "nessuna soglia e nessun aggiustamento scritto: esperienza limitata, <b>cautela</b>" + sch("clopidogrel", "4.2, 4.4")],
+      P:   ["Prasugrel", "60 mg (Suppl. Tab. S1, p. 8)", "10 mg 1×/die; 5 mg se &lt;60 kg o ≥75 anni (Fig. 11 nota b, p. 3463) — qui: " + prasugrel(s).t, "nessun aggiustamento, anche nel rene terminale; esperienza limitata: <b>cautela</b>" + sch("prasugrel", "4.2, 4.4") + ". La dose cambia con età e peso, non col rene"],
+      T:   ["Ticagrelor", "180 mg (Suppl. Tab. S1, p. 8)", "90 mg ×2/die nella DAPT e in monoterapia · 60 mg ×2/die nella terapia estesa (Fig. 11, p. 3463)", "<b>nessun aggiustamento</b>; non dializzabile; sconsigliato nella nefropatia da acido urico" + sch("ticagrelor", "4.2, 4.4, 5.2")],
+      R25: ["Rivaroxaban, dose vascolare", "la fonte non ne indica", "2,5 mg ×2/die, con acido acetilsalicilico (Fig. 11, p. 3463; Tab. 8, p. 3464)", "nessun aggiustamento fino a ClCr 30; <b>15–29 cautela; sotto 15 non raccomandato</b>" + sch("rivaroxaban 2,5 mg", "4.2, 4.4") + (sotto15 ? "." + qui("non raccomandato") : sotto30 ? "." + qui("cautela") : "")],
+      rivaroxaban: ["Rivaroxaban", "la fonte non ne indica", "20 mg 1×/die; 15 mg 1×/die se il timore del sanguinamento prevale, per la durata dell'antiaggregante, IIa B (p. 3466)", OACFA + ". La linea guida cita 15 o 10 mg «secondo la clearance» solo come schema di un trial, senza soglie (p. 3465); 15 invece di 20 mg è scelto per il rischio emorragico, non per il rene" + DOAC_CABG],
+      dabigatran:  ["Dabigatran", "la fonte non ne indica", "150 mg ×2/die; 110 mg ×2/die se il timore del sanguinamento prevale, per la durata dell'antiaggregante, IIa B (p. 3466)", OACFA + "; 110 invece di 150 mg è scelto per il rischio emorragico, non per il rene" + DOAC_CABG],
+      apixaban:    ["Apixaban", "la fonte non ne indica", "dose terapeutica della FA: la fonte non la riporta — " + VERIF, OACFA + DOAC_CABG],
+      edoxaban:    ["Edoxaban", "la fonte non ne indica", "dose terapeutica della FA: la fonte non la riporta — " + VERIF, OACFA + DOAC_CABG],
+      doac:        ["DOAC", "—", "scegli la molecola al passo 1", OACFA + DOAC_CABG],
+      avk:         ["AVK", "non pertinente", "guidata dall'INR: con gli antiaggreganti nella parte bassa dell'intervallo e tempo in range &gt;70%, IIa B (p. 3466); l'intervallo per l'indicazione: " + VERIF, "warfarin: nessun aggiustamento, INR più frequente; calcifilassi soprattutto in dialisi" + sch("warfarin", "4.2, 4.4")]
     };
     var out = [];
     for (var i = 0; i < r.farmaci.length; i++) if (R[r.farmaci[i]]) out.push(R[r.farmaci[i]]);
@@ -970,7 +979,7 @@ html.js.motore-ko #nomotore{display:block}
     for (var i = 0; i < rr.length; i++) {
       h += '<tr><td data-col="Farmaco"><b>' + rr[i][0] + '</b></td><td data-col="Carico">' + rr[i][1] + '</td><td data-col="Mantenimento">' + rr[i][2] + '</td><td data-col="Rene">' + rr[i][3] + "</td></tr>";
     }
-    h += '<tr class="nota-riga"><td colspan="4" data-col="">Il rene entra nello strumento per una sola via che la fonte dà: l\'eGFR fra i criteri ARC-HBR (Suppl. Tab. S2, p. 8). Sospensioni prima di un CABG: prasugrel ≥7 giorni, clopidogrel ≥5, ticagrelor ≥3; l\'acido acetilsalicilico si continua fino al giorno dell\'intervento (p. 3465).</td></tr>';
+    h += '<tr class="nota-riga"><td colspan="4" data-col="">La colonna Rene viene dalle schede tecniche: la linea guida dà solo l\'eGFR fra i criteri ARC-HBR (Suppl. Tab. S2, p. 8). Sospensioni prima di un CABG: prasugrel ≥7 giorni, clopidogrel ≥5, ticagrelor ≥3; l\'acido acetilsalicilico si continua fino al giorno dell\'intervento (p. 3465).</td></tr>';
     el("dosi").innerHTML = h + "</tbody></table>";
   }
 
@@ -1044,7 +1053,7 @@ html.js.motore-ko #nomotore{display:block}
     lim.push("<b>Valvola meccanica e TEV: fuori dalle evidenze.</b> Le raccomandazioni con l'anticoagulante vengono dalla FA; con un'altra indicazione la loro validità è incerta" + pgs("p. 3465") + ".");
     lim.push("<b>Il PRECISE-DAPT va inserito, non si calcola:</b> la fonte ne dà le cinque voci — età, emoglobina, globuli bianchi, sanguinamento spontaneo pregresso, clearance della creatinina — e la soglia, non i coefficienti" + pgs("Suppl. Tab. S2, nota a, p. 8") + ".");
     lim.push("<b>Rischio ischemico «alto» o «moderatamente aumentato»:</b> la legenda della Tab. 8 li nomina entrambi, la Tab. S3 non li separa; lo strumento dice solo alto o non alto, e CAD complessa o non complessa resta un giudizio clinico" + pgs("p. 3464; Suppl. p. 9") + ".");
-    lim.push("<b>Rene:</b> la fonte non dà l'aggiustamento renale di nessun antitrombotico; l'eGFR entra solo nei criteri ARC-HBR" + pgs("Suppl. p. 8") + ".");
+    lim.push("<b>Rene:</b> la linea guida non dà l'aggiustamento renale di nessun antitrombotico; l'eGFR vi entra solo nei criteri ARC-HBR" + pgs("Suppl. p. 8") + ". La colonna Rene viene dalle schede tecniche. Dove la scheda scrive «grave insufficienza renale» senza un numero si legge sotto 30: è una lettura nostra. Le schede ragionano in clearance, qui si inserisce l'eGFR.");
     lim.push("Lo strumento non conosce interazioni (per esempio con inibitori o induttori del CYP3A4 e del CYP2C19, Suppl. Tab. S1, p. 8), allergie né comorbidità non segnate, e non sostituisce la scheda tecnica.");
     el("limiti").innerHTML = "<li>" + lim.join("</li><li>") + "</li>";
   }
