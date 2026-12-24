@@ -979,7 +979,7 @@ html.js.motore-ko #nomotore{display:block}
     for (var i = 0; i < rr.length; i++) {
       h += '<tr><td data-col="Farmaco"><b>' + rr[i][0] + '</b></td><td data-col="Carico">' + rr[i][1] + '</td><td data-col="Mantenimento">' + rr[i][2] + '</td><td data-col="Rene">' + rr[i][3] + "</td></tr>";
     }
-    h += '<tr class="nota-riga"><td colspan="4" data-col="">La colonna Rene viene dalle schede tecniche: la linea guida dà solo l\'eGFR fra i criteri ARC-HBR (Suppl. Tab. S2, p. 8). Sospensioni prima di un CABG: prasugrel ≥7 giorni, clopidogrel ≥5, ticagrelor ≥3; l\'acido acetilsalicilico si continua fino al giorno dell\'intervento (p. 3465).</td></tr>';
+    h += '<tr class="nota-riga"><td colspan="4" data-col="">La colonna Rene viene dalle schede tecniche: la linea guida dà solo l\'eGFR fra i criteri ARC-HBR (Suppl. Tab. S2, p. 8). Sospensioni prima di un CABG: prasugrel ≥7 giorni, clopidogrel ≥5, ticagrelor ≥3; l\'acido acetilsalicilico si continua fino al giorno dell\'intervento (p. 3465). Per un intervento non cardiaco: Tool Antiaggreganti chirurgia.</td></tr>';
     el("dosi").innerHTML = h + "</tbody></table>";
   }
 
@@ -1038,7 +1038,7 @@ html.js.motore-ko #nomotore{display:block}
 
   function disegnaDaSapere() {
     var o = "";
-    o += passo("·", "<b>Prima di un CABG</b>: l'acido acetilsalicilico si continua fino al giorno dell'intervento e si riprende appena possibile, possibilmente entro 24 ore; prasugrel sospeso ≥7 giorni prima, clopidogrel ≥5, ticagrelor ≥3; rivaroxaban, apixaban, edoxaban e dabigatran 1–2 giorni prima, secondo molecola e funzione renale" + pgs("p. 3465") + ".");
+    o += passo("·", "<b>Prima di un CABG</b>: l'acido acetilsalicilico si continua fino al giorno dell'intervento e si riprende appena possibile, possibilmente entro 24 ore; prasugrel sospeso ≥7 giorni prima, clopidogrel ≥5, ticagrelor ≥3; rivaroxaban, apixaban, edoxaban e dabigatran 1–2 giorni prima, secondo molecola e funzione renale" + pgs("p. 3465") + ". Questi tempi sono per il bypass. <b>Prima di un intervento non cardiaco</b> cambia quando si può operare dopo lo stent e che cosa fare dell'acido acetilsalicilico: <b>Tool Antiaggreganti chirurgia</b>. Per l'anticoagulante: <b>Tool Anticoagulanti chirurgia</b>.");
     o += passo("·", "<b>Test genetico o di funzione piastrinica</b>: di routine, le evidenze non lo sostengono nella CCS" + pgs("p. 3464") + ".");
     o += passo("·", "<b>Ticagrelor al posto del clopidogrel</b> nella DAPT dopo PCI elettiva: di regola non serve — in ALPHEUS non ha ridotto l'infarto periprocedurale e ha aumentato i sanguinamenti minori" + pgs("p. 3462") + ".");
     o += passo("·", "<b>Ticagrelor in monoterapia</b>: provato solo a 90 mg ×2/die, per al massimo 23 mesi; all'epoca della stesura non contemplato dall'EMA" + pgs("p. 3462") + ".");
