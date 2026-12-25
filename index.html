@@ -413,6 +413,21 @@ html.js.motore-ko #nomotore{display:block}
   <h3>Criteri minori ARC-HBR — ne servono due</h3>
   <div id="lstMin"></div>
 </div>
+<div class="card">
+  <h3>Ictus, TIA o emorragia intracranica in passato — decidono quali farmaci restano</h3>
+  <label class="chk"><input type="checkbox" id="ictusTia"><span>Ictus o TIA in passato, di qualunque tipo<small>controindica il prasugrel (scheda tecnica, 4.3). Per l'ARC-HBR decide il tipo: ischemico almeno un criterio minore, emorragico un maggiore, il solo TIA niente</small></span></label>
+  <div class="row hide" id="rigaTipo" style="margin-top:8px">
+    <span class="fl">Quale<small>se più d'uno, il primo di questo elenco. Decide il ticagrelor, anche per quanto tempo, e il rivaroxaban 2,5 mg</small></span>
+    <span class="seg">
+      <label><input type="radio" name="tipoIctus" value="emo"><span>emorragico</span></label>
+      <label><input type="radio" name="tipoIctus" value="lac"><span>lacunare</span></label>
+      <label><input type="radio" name="tipoIctus" value="rec"><span>un altro, da meno di un mese</span></label>
+      <label><input type="radio" name="tipoIctus" value="vec"><span>un altro, da oltre un mese</span></label>
+      <label><input type="radio" name="tipoIctus" value="tia"><span>solo TIA</span></label>
+    </span>
+  </div>
+  <label class="chk"><input type="checkbox" id="ichTrVecchia"><span>Emorragia intracranica traumatica da oltre 12 mesi<small>controindica il ticagrelor in qualunque momento (scheda tecnica, 4.3 e 4.8). Per l'ARC-HBR conta solo negli ultimi 12 mesi: quella, e l'emorragia spontanea, si segnano lì sopra</small></span></label>
+</div>
 <div class="card" id="outHbr"></div>
 
 <div class="stage"><span class="stage-n">3</span><span class="stage-t">Rischio ischemico e tipo di stenting</span><span class="stage-w">Suppl. Tab. S3, p. 9 · note c ed e, p. 3466</span></div>
@@ -472,7 +487,7 @@ html.js.motore-ko #nomotore{display:block}
 
 <div class="foot">
   <strong>Fonte.</strong> Vrints C, Andreotti F, Koskinas KC, Rossello X, et al. <em>2024 ESC Guidelines for the management of chronic coronary syndromes.</em> Eur Heart J 2024;45:3415–3537 — Fig. 11 (p. 3463, letta colonna per colonna sull'immagine), Tab. 8 (p. 3464), § 4.3.1 (pp. 3460–3465), Recommendation Table 17 con le note c, d, e (pp. 3465–3466), Recommendation Table 26 (p. 3488); Supplementary data, Tab. S1, S2, S3 (pp. 8–9). Testo riformulato, nessun passo della fonte riprodotto.<br><br>
-  <strong>Strumento personale di studio e consultazione:</strong> non è un dispositivo medico validato e <strong>non sostituisce il giudizio clinico né la scheda tecnica</strong>. Ogni numero mostrato viene dalla linea guida, con la pagina accanto; dove la linea guida non dice, lo strumento lo scrive — <span class="verif">DA VERIFICARE</span> — e non inventa. La linea guida non pubblica l'aggiustamento renale di nessun antitrombotico: la colonna Rene viene dalle <strong>schede tecniche</strong> di acido acetilsalicilico, clopidogrel, prasugrel, ticagrelor, rivaroxaban 2,5 mg (AIFA, rilette il 23/12/2026) e warfarin.
+  <strong>Strumento personale di studio e consultazione:</strong> non è un dispositivo medico validato e <strong>non sostituisce il giudizio clinico né la scheda tecnica</strong>. Ogni numero mostrato viene dalla linea guida, con la pagina accanto; dove la linea guida non dice, lo strumento lo scrive — <span class="verif">DA VERIFICARE</span> — e non inventa. La linea guida non pubblica l'aggiustamento renale di nessun antitrombotico: la colonna Rene viene dalle <strong>schede tecniche</strong> di acido acetilsalicilico, clopidogrel, prasugrel, ticagrelor, rivaroxaban 2,5 mg (AIFA, rilette il 23/12/2026) e warfarin. Anche il divieto del prasugrel dopo un ictus o un TIA viene dalla sua scheda (EMA, 4.3, riletta il 25/12/2026) e, per l'ictus, dalla Tab. 6 della ESC 2023 sulle sindromi coronariche acute (p. 3751). Dalle schede (EMA, rilette il 25/12/2026) vengono anche il divieto del ticagrelor dopo un'emorragia intracranica (4.3, 4.8), il suo limite di 12 mesi in chi ha avuto un ictus ischemico (4.4) e il divieto del rivaroxaban 2,5 mg con l'acido acetilsalicilico dopo un ictus emorragico o lacunare, o nel mese dopo un ictus (4.3). La triplice nel diabete: Marx N, Federici M, Schütt K, et al. <em>2023 ESC Guidelines for the management of cardiovascular disease in patients with diabetes.</em> Eur Heart J 2023;44:4043–4140 — Rec. Table 14, p. 4081.
 </div>
 
 </div>
@@ -496,7 +511,7 @@ html.js.motore-ko #nomotore{display:block}
     { id:"mDiatesi", t:"Diatesi emorragica cronica" },                                                                                      // S2, p. 8
     { id:"mCirrosi", t:"Cirrosi epatica con ipertensione portale" },                                                                        // S2, p. 8
     { id:"mTumore",  t:"Neoplasia attiva negli ultimi 12 mesi (esclusi i tumori cutanei non melanoma)" },                                   // S2, p. 8
-    { id:"mIchSp",   t:"Emorragia intracranica spontanea pregressa, in qualunque momento" },                                                // S2, p. 8
+    { id:"mIchSp",   t:"Emorragia intracranica spontanea pregressa, in qualunque momento", n:"un ictus emorragico conta qui: è una lettura nostra" }, // S2, p. 8
     { id:"mIchTr",   t:"Emorragia intracranica traumatica negli ultimi 12 mesi" },                                                          // S2, p. 8
     { id:"mMav",     t:"Malformazione artero-venosa cerebrale" },                                                                           // S2, p. 8
     { id:"mIctus",   t:"Ictus ischemico moderato o severo negli ultimi 6 mesi" },                                                           // S2, p. 8
@@ -600,6 +615,10 @@ html.js.motore-ko #nomotore{display:block}
       }
     }
     c.fuori = fuori;
+    /* un ictus emorragico e' un'emorragia intracranica spontanea: criterio maggiore ARC-HBR (S2, p. 8). Lettura nostra, 25/12/2026 */
+    if (c.tipoIctus === "emo" && !c.mIchSp) { c.mIchSp = true; c.ichDaTipo = true; }
+    /* un ictus ischemico, in qualunque momento, e' almeno un criterio minore (S2, p. 8): si conta anche quando e' segnato solo il tipo */
+    if ((c.tipoIctus === "lac" || c.tipoIctus === "rec" || c.tipoIctus === "vec") && !c.mIctus && !c.nIctus) c.iscDaTipo = true;
     return c;
   }
 
@@ -626,6 +645,7 @@ html.js.motore-ko #nomotore{display:block}
     if (s.precise !== null && s.precise >= 25) mag.push("PRECISE-DAPT " + nf(s.precise) + " (≥25)");
     for (i = 0; i < MAGGIORI.length; i++) if (s[MAGGIORI[i].id]) mag.push(MAGGIORI[i].t);
     for (i = 0; i < MINORI.length; i++) if (s[MINORI[i].id]) min.push(MINORI[i].t);
+    if (s.iscDaTipo) min.push("ictus ischemico in qualunque momento, dal tipo segnato qui sopra");
     var stato;
     if (mag.length >= 1 || min.length >= 2) stato = true;
     else if (potMag > 0 || min.length + potMin >= 2) stato = null;
@@ -646,6 +666,67 @@ html.js.motore-ko #nomotore{display:block}
     }
     return { alto:fatt.length > 0, s3:s3, soloC:fatt.length > 0 && !s3, fattori:fatt, notaE:e, ar:ar, cad:s.cad };
   }
+
+  /* Prasugrel mai dopo un ictus o un TIA: scheda tecnica, 4.3 («storia clinica
+     di ictus o di attacco ischemico transitorio»), riletta il 25/12/2026; per il
+     solo ictus anche ESC 2023 SCA, Tab. 6, p. 3751. La ESC 2024 CCS non lo dice.
+     La casella e' separata: nella Tab. S2 conta l'ictus ischemico, il TIA no.
+     Valgono anche le due voci ARC-HBR dell'ictus ischemico e l'emorragia
+     intracranica spontanea, che e' un ictus emorragico (lettura nostra).
+     Decisione del medico del 25/12/2026. */
+  function vietoPrasugrel(s) {
+    var p = [];
+    if (s.ictusTia) p.push("ictus o TIA in passato");
+    if (s.mIctus || s.nIctus) p.push("ictus ischemico, segnato fra i criteri ARC-HBR");
+    if (s.mIchSp && !s.ichDaTipo) p.push("emorragia intracranica spontanea, che è un ictus emorragico");
+    return p;
+  }
+
+  /* Ticagrelor mai dopo un'emorragia intracranica, spontanea o traumatica, in
+     qualunque momento: scheda tecnica, 4.3 («storia clinica di emorragia
+     intracranica») e tabella del 4.8, riletta il 25/12/2026. Con «ictus o TIA»
+     segnato e il tipo non detto potrebbe essere emorragico: non si propone, si
+     chiede. Decisione del medico del 25/12/2026. */
+  function vietoTicagrelor(s) {
+    var p = [];
+    if (s.tipoIctus === "emo") p.push("ictus emorragico");
+    else if (s.mIchSp) p.push("emorragia intracranica spontanea");
+    if (s.mIchTr) p.push("emorragia intracranica traumatica negli ultimi 12 mesi");
+    if (s.ichTrVecchia) p.push("emorragia intracranica traumatica da oltre 12 mesi");
+    return { no:p, ignoto:!p.length && !!s.ictusTia && !s.tipoIctus && !s.mIctus && !s.nIctus };
+  }
+  /* Ticagrelor per piu' di 12 mesi: non raccomandato a chi ha avuto un ictus
+     ischemico, perche' mancano dati — scheda tecnica, 4.4, riletta il
+     25/12/2026. Vale anche per il lacunare; il TIA la scheda non lo nomina.
+     Decisione del medico del 25/12/2026. */
+  function ticaAnno(s) {
+    var p = [], t = s.tipoIctus || "";
+    if (t === "lac") p.push("ictus lacunare");
+    if (t === "rec") p.push("ictus da meno di un mese");
+    if (t === "vec") p.push("ictus da oltre un mese");
+    if (!p.length && t !== "emo" && (s.mIctus || s.nIctus)) p.push("ictus ischemico, segnato fra i criteri ARC-HBR");
+    return p;
+  }
+  /* Rivaroxaban 2,5 mg con acido acetilsalicilico nella coronaropatia: scheda
+     tecnica, 4.3, riletta il 25/12/2026 — vietato dopo un ictus emorragico o
+     lacunare, e nel mese dopo un ictus di qualunque tipo. Un TIA, o un altro
+     ictus da oltre un mese, non lo vietano: il divieto non si allarga. */
+  function statoRiva(s) {
+    var p = [], isc = !!(s.mIctus || s.nIctus), t = s.tipoIctus || "", o = { no:p, ignoto:false, contra:false, breve:"", cond:"" };
+    if (t === "emo") p.push("ictus emorragico");
+    else if (s.mIchSp) p.push("emorragia intracranica spontanea, che è un ictus emorragico");
+    if (t === "lac") p.push("ictus lacunare");
+    if (t === "rec") p.push("ictus da meno di un mese");
+    if (p.length) return o;
+    if ((s.ictusTia || isc) && !t) o.ignoto = true;
+    if (isc && t === "tia") { o.ignoto = true; o.contra = true; }
+    if (o.ignoto) return o;
+    if (t === "vec") { o.breve = "solo perché l'ictus non è emorragico né lacunare, e ha più di un mese"; o.cond = "l'ictus segnato non è emorragico né lacunare, e ha più di un mese"; }
+    if (t === "tia") { o.breve = "un TIA da solo non lo vieta"; o.cond = "qui la scheda vieta dopo un ictus, e non nomina il TIA"; }
+    return o;
+  }
+  var ST_TICA = "scheda tecnica di ticagrelor, 4.3", ST_TICA4 = "scheda tecnica di ticagrelor, 4.4", ST_RIVA = "scheda tecnica di rivaroxaban 2,5 mg · 4.3";
+  var ST_PRASU = "scheda tecnica di prasugrel, 4.3", MAI_PRASU = " (mai dopo un ictus o un TIA: si segna al passo 2)";
 
   /* Prasugrel: 10 mg 1×/die, 5 mg se ≥75 anni o <60 kg — Fig. 11 nota b,
      p. 3463; Suppl. Tab. S1, p. 8; Tab. 8, p. 3464. */
@@ -690,6 +771,13 @@ html.js.motore-ko #nomotore{display:block}
     var r = { stato:"ok", motivo:"", sintesi:"", ramo:"", fasi:[[], [], [], [], []], note:[], farmaci:[] };
     function op(n, k, t, cor, loe, pag) { r.fasi[n].push({ k:k, t:t, cor:cor || "", loe:loe || "", pag:pag || "" }); }
     function nota(g, t) { r.note.push({ g:g, t:t }); }
+    var vp = vietoPrasugrel(s), noP = vp.length > 0;
+    var vt = vietoTicagrelor(s), noT = vt.no.length > 0, tOk = !noT && !vt.ignoto, vr = statoRiva(s), rOk = !vr.no.length && !vr.ignoto, ta = ticaAnno(s), t60 = tOk && !ta.length;
+    /* la stessa frase secondo chi resta: tutti e due, il solo ticagrelor, il solo prasugrel, nessuno */
+    function sc(due, soloT, soloP, nessuno) { return tOk ? (noP ? soloT : due) : (noP ? nessuno : soloP); }
+    var ESCLUSI = noT ? "qui sono controindicati tutti e due" : "qui il prasugrel è controindicato, e per il ticagrelor manca un dato: quale ictus, al passo 2";
+    var TEAM = noT ? " Resta il <b>clopidogrel</b>: se qui basti, lo decide il team." : " Intanto resta il <b>clopidogrel</b>.";
+    r.vietoPrasugrel = vp; r.vietoTicagrelor = vt; r.riva = vr;
     if (s.sca) {
       r.stato = "fuori";
       r.motivo = "PCI per una sindrome coronarica acuta recente: fuori dal campo. Le durate di questo strumento sono quelle della CCS; dopo una SCA la DAPT standard dura 12 mesi (p. 3460) e lo schema segue la linea guida delle SCA.";
@@ -706,6 +794,21 @@ html.js.motore-ko #nomotore{display:block}
       return r;
     }
     var A = farm("A", s), C = farm("C", s);
+    var ALTRI = [];
+    if (tOk) ALTRI.push("acido acetilsalicilico + " + farm("T90", s));
+    if (!noP) ALTRI.push("acido acetilsalicilico + " + farm("P", s) + MAI_PRASU);
+    var TIC = ALTRI.join(", oppure ");
+    if (noP) nota("stop", "<b>Prasugrel: controindicato dopo un ictus o un TIA</b> (qui: " + vp.join("; ") + ")" + pgs(ST_PRASU + " · per l'ictus anche ESC 2023 SCA · Tab. 6, p. 3751") + ". Lo schema non lo propone in nessuna fase. <b>Se lo prende già, non si prosegue: si cambia</b>, con il clopidogrel" + (s.oac === "no" && tOk ? " o, dove lo schema lo ammette, con il ticagrelor" : "") + ". Come fare il passaggio, e con quale carico, qui resta " + VERIF + ".");
+    if (noT) nota("stop", "<b>Ticagrelor: controindicato dopo un'emorragia intracranica</b>, spontanea o traumatica, in qualunque momento (qui: " + vt.no.join("; ") + ")" + pgs(ST_TICA) + ". Lo schema non lo propone in nessuna fase. <b>Se lo prende già, non si prosegue: si cambia</b>, con il clopidogrel. Come fare il passaggio, e con quale carico, qui resta " + VERIF + ".");
+    if (noP && noT) nota("stop", "<b>Prasugrel e ticagrelor sono esclusi tutti e due.</b> Degli inibitori del P2Y12 di questo schema resta il clopidogrel. " + (s.oac === "no" && i.ar.length ? "Per lo stenting ad alto rischio trombotico segnato la fonte darebbe uno dei due: <b>decide il team</b>." : "Dove la fonte darebbe uno dei due, <b>decide il team</b>."));
+    var candR = s.oac === "no" && h.stato === false && i.alto, CHIEDI = [];
+    if (s.oac === "no" && h.stato === false && s.iscDaTipo) nota("", "<b>L'ictus ischemico è stato moderato o grave, negli ultimi 6 mesi?</b> Allora è un criterio ARC-HBR maggiore, il rischio emorragico è alto e lo schema cambia: segnalo al passo 2, fra i maggiori. Qui è contato come minore" + pgs("Suppl. Tab. S2, p. 8") + ".");
+    if (vt.ignoto) CHIEDI.push("il ticagrelor, vietato dopo un'emorragia intracranica" + pgs(ST_TICA));
+    if (vr.ignoto && candR) CHIEDI.push("il rivaroxaban 2,5 mg con l'acido acetilsalicilico, vietato dopo un ictus emorragico o lacunare e nel mese dopo un ictus" + pgs(ST_RIVA));
+    if (CHIEDI.length) nota("", "<b>Quale ictus? Dillo al passo 2.</b> Finché non è detto, lo schema non propone " + CHIEDI.join(", né ") + "." + (vr.contra && candR ? " Al passo 2 c'è «solo TIA», ma fra i criteri ARC-HBR è segnato un ictus ischemico: uno dei due va corretto." : ""));
+    if (candR && vr.no.length) nota("stop", "<b>Rivaroxaban 2,5 mg con l'acido acetilsalicilico: controindicato</b> (qui: " + vr.no.join("; ") + "). La scheda lo vieta dopo un ictus emorragico o lacunare, e nel mese dopo un ictus di qualunque tipo" + pgs(ST_RIVA) + ". La terapia estesa non lo propone. <b>Se lo prende già, non si prosegue.</b>" + (s.tipoIctus === "rec" ? " Passato il mese si riguarda il tipo di ictus." : ""));
+    if (candR && tOk && ta.length) nota("stop", "<b>Ticagrelor per più di 12 mesi: non raccomandato a chi ha avuto un ictus ischemico</b> (qui: " + ta.join("; ") + "), perché mancano dati" + pgs(ST_TICA4) + ". La terapia estesa non lo propone, e da solo si ferma a 12 mesi. <b>Se lo prende già, a 12 mesi non si prosegue.</b>");
+    if (candR && vr.cond) nota("info", "<b>Rivaroxaban 2,5 mg con l'acido acetilsalicilico:</b> resta un'opzione, perché " + vr.cond + pgs(ST_RIVA) + ".");
 
     if (s.oac === "no") {
       if (h.stato === null) {
@@ -729,8 +832,8 @@ html.js.motore-ko #nomotore{display:block}
         op(3, "main", SAPT, "I", "A", "Rec. Table 17, p. 3465");
         op(4, "main", SAPT + ", a vita", "I", "A", "Rec. Table 17, p. 3465");
         if (i.alto) nota("", "<b>HBR con rischio ischemico alto.</b> La raccomandazione " + corPill("I", "A") + " di sospendere a 1–3 mesi è scritta per l'HBR <b>senza</b> rischio ischemico alto" + pgs("Rec. Table 17, p. 3466") + "; la Fig. 11 e il testo mettono 1–3 mesi per ogni HBR, senza distinguere" + pgs("pp. 3462–3463") + ". Per questo paziente la durata va bilanciata sul caso.");
-        if (i.ar.length) nota("", "<b>Stenting ad alto rischio trombotico</b> (" + i.ar.join("; ") + "): la Fig. 11 disegna prasugrel o ticagrelor solo senza HBR" + pgs("p. 3463") + "; la raccomandazione " + corPill("IIb", "C") + " non nomina il rischio emorragico" + pgs("p. 3466") + ". Decisione clinica.");
-        nota("info", "Terapia estesa e ticagrelor in monoterapia chiedono l'assenza di HBR" + pgs("Rec. Table 17, p. 3465") + ": non per questo paziente.");
+        if (i.ar.length) nota("", "<b>Stenting ad alto rischio trombotico</b> (" + i.ar.join("; ") + "): la Fig. 11 disegna " + sc("prasugrel o ticagrelor", "il ticagrelor", "il prasugrel", "prasugrel o ticagrelor") + " solo senza HBR" + pgs("p. 3463") + "; la raccomandazione " + corPill("IIb", "C") + " non nomina il rischio emorragico" + pgs("p. 3466") + ". " + (ALTRI.length ? "Decisione clinica." : "Ma " + ESCLUSI + "." + TEAM));
+        nota("info", (noT ? "La terapia estesa chiede" : "Terapia estesa e ticagrelor in monoterapia chiedono") + " l'assenza di HBR" + pgs("Rec. Table 17, p. 3465") + ": non per questo paziente.");
       } else if (!i.alto) {
         /* Né HBR né rischio ischemico alto — default 6 mesi I A; accorciare
            a 1–3 mesi IIb B (Rec. Table 17, p. 3466; Fig. 11, p. 3463). */
@@ -738,9 +841,11 @@ html.js.motore-ko #nomotore{display:block}
         r.sintesi = "Senza OAC, né HBR né rischio ischemico alto: DAPT per 6 mesi (o 1–3), poi un solo antiaggregante a vita";
         op(0, "main", DAPT + ", fino a 6 mesi: la strategia di default", "I", "A", "Rec. Table 17, p. 3466 · Fig. 11, p. 3463");
         if (i.ar.length) {
-          r.farmaci.push("P", "T");
-          op(0, "alt", "<b>Oppure</b>, per lo stenting ad alto rischio trombotico (qui: " + i.ar.join("; ") + "): acido acetilsalicilico + " + farm("T90", s) + ", oppure acido acetilsalicilico + " + farm("P", s) + ", al posto del clopidogrel per il primo mese e fino a 3–6 mesi", "IIb", "C", "Rec. Table 17, p. 3466");
-          nota("", "La Fig. 11 disegna prasugrel e ticagrelor sotto il <b>rischio ischemico alto</b>" + pgs("nota a, p. 3463") + "; qui il rischio non è alto e la sola caratteristica è il polimorfismo. Nel portatore noto di un allele del CYP2C19 con perdita di funzione, in una PCI ad alto rischio, passare a ticagrelor o prasugrel è un'opzione ragionevole" + pgs("p. 3464") + ".");
+          if (!noP) r.farmaci.push("P");
+          if (tOk) r.farmaci.push("T");
+          if (ALTRI.length) op(0, "alt", "<b>Oppure</b>, per lo stenting ad alto rischio trombotico (qui: " + i.ar.join("; ") + "): " + TIC + ", al posto del clopidogrel per il primo mese e fino a 3–6 mesi", "IIb", "C", "Rec. Table 17, p. 3466");
+          else op(0, "info", "<b>Stenting ad alto rischio trombotico</b> (qui: " + i.ar.join("; ") + "): la fonte darebbe prasugrel o ticagrelor al posto del clopidogrel, ma " + ESCLUSI + "." + TEAM, "", "", "Rec. Table 17, p. 3466");
+          nota("", "La Fig. 11 disegna " + sc("prasugrel e ticagrelor", "il ticagrelor", "il prasugrel", "prasugrel e ticagrelor") + " sotto il <b>rischio ischemico alto</b>" + pgs("nota a, p. 3463") + "; qui il rischio non è alto e la sola caratteristica è il polimorfismo. Nel portatore noto di un allele del CYP2C19 con perdita di funzione, in una PCI ad alto rischio, passare " + sc("a ticagrelor o prasugrel", "al ticagrelor", "al prasugrel", "a ticagrelor o prasugrel") + " è un'opzione ragionevole" + pgs("p. 3464") + (ALTRI.length ? "." : ", ma " + ESCLUSI + "." + TEAM));
         }
         op(1, "main", DAPT + " (default)", "I", "A", "Rec. Table 17, p. 3466");
         op(1, "alt", "<b>Oppure</b> sospendere la DAPT fra 1 e 3 mesi e proseguire con un solo antiaggregante — possibile perché il paziente non è né ad alto rischio emorragico né ad alto rischio ischemico", "IIb", "B", "Rec. Table 17, p. 3466 · Fig. 11, p. 3463");
@@ -752,25 +857,36 @@ html.js.motore-ko #nomotore{display:block}
         /* Rischio ischemico alto, senza HBR — Fig. 11, colonna «High
            ischaemic risk», p. 3463; Rec. Table 17, pp. 3465–3466. */
         r.ramo = "alto";
-        r.farmaci.push("P", "T", "R25");
+        if (!noP) r.farmaci.push("P");
+        if (tOk) r.farmaci.push("T");
+        if (rOk) r.farmaci.push("R25");
         r.sintesi = "Senza OAC, rischio ischemico alto senza HBR: DAPT per 6 mesi, poi un solo antiaggregante o una terapia estesa";
         op(0, "main", DAPT + " per 6 mesi", "I", "A", "Rec. Table 17, p. 3466 · Fig. 11, p. 3463");
-        if (i.ar.length) {
-          op(0, "alt", "<b>Oppure</b>, per lo stenting ad alto rischio trombotico (qui: " + i.ar.join("; ") + "): acido acetilsalicilico + " + farm("T90", s) + ", oppure acido acetilsalicilico + " + farm("P", s) + ", al posto del clopidogrel per il primo mese e fino a 3–6 mesi", "IIb", "C", "Rec. Table 17, p. 3466 · Fig. 11 nota a, p. 3463");
+        if (i.ar.length && ALTRI.length) {
+          op(0, "alt", "<b>Oppure</b>, per lo stenting ad alto rischio trombotico (qui: " + i.ar.join("; ") + "): " + TIC + ", al posto del clopidogrel per il primo mese e fino a 3–6 mesi", "IIb", "C", "Rec. Table 17, p. 3466 · Fig. 11 nota a, p. 3463");
+        } else if (i.ar.length) {
+          op(0, "info", "<b>Stenting ad alto rischio trombotico</b> (qui: " + i.ar.join("; ") + "): la fonte darebbe prasugrel o ticagrelor al posto del clopidogrel per il primo mese e fino a 3–6 mesi, ma " + ESCLUSI + "." + TEAM, "", "", "Rec. Table 17, p. 3466 · Fig. 11 nota a, p. 3463");
+        } else if (ALTRI.length) {
+          op(0, "info", sc("Prasugrel o ticagrelor", "Ticagrelor", "Prasugrel", "") + " al posto del clopidogrel " + corPill("IIb", "C") + " solo nello stenting ad alto rischio trombotico — tronco comune complesso, biforcazione con 2 stent, risultato subottimale, trombosi di stent pregressa, CYP2C19 *2/*3 noto: nessuno segnato.", "", "", "Rec. Table 17, p. 3466");
         } else {
-          op(0, "info", "Prasugrel o ticagrelor al posto del clopidogrel " + corPill("IIb", "C") + " solo nello stenting ad alto rischio trombotico — tronco comune complesso, biforcazione con 2 stent, risultato subottimale, trombosi di stent pregressa, CYP2C19 *2/*3 noto: nessuno segnato.", "", "", "Rec. Table 17, p. 3466");
+          op(0, "info", "Prasugrel o ticagrelor al posto del clopidogrel: la fonte li darebbe solo nello stenting ad alto rischio trombotico, che non è segnato; e " + ESCLUSI + ".", "", "", "Rec. Table 17, p. 3466");
         }
         op(1, "main", DAPT, "I", "A", "Rec. Table 17, p. 3466");
-        if (i.ar.length) op(1, "alt", "Con prasugrel o ticagrelor si può proseguire fino a 3–6 mesi", "IIb", "C", "Rec. Table 17, p. 3466");
+        if (i.ar.length && ALTRI.length) op(1, "alt", sc("Con prasugrel o ticagrelor", "Con il ticagrelor", "Con il prasugrel", "") + " si può proseguire fino a 3–6 mesi", "IIb", "C", "Rec. Table 17, p. 3466");
         op(1, "no", "<b>Accorciare a 1–3 mesi: no.</b> L'opzione " + corPill("IIb", "B") + " chiede che il rischio ischemico non sia alto.", "", "", "Rec. Table 17, p. 3466");
         op(2, "main", DAPT + " fino a 6 mesi", "I", "A", "Rec. Table 17, p. 3466");
-        if (i.ar.length) op(2, "alt", "Prasugrel o ticagrelor al massimo fino a 6 mesi: la Fig. 11 li disegna come DAPT di 1–6 mesi", "IIb", "", "Fig. 11, p. 3463");
-        var ESTESA = "<b>Oppure terapia estesa</b>: acido acetilsalicilico più un secondo antitrombotico — " + C + ", " + farm("P", s) + ", " + farm("T60", s) + " o " + farm("R25", s) + " (opzioni e numeri al passo 5)";
+        if (i.ar.length && ALTRI.length) op(2, "alt", sc("Prasugrel o ticagrelor al massimo fino a 6 mesi: la Fig. 11 li disegna", "Ticagrelor al massimo fino a 6 mesi: la Fig. 11 lo disegna", "Prasugrel al massimo fino a 6 mesi: la Fig. 11 lo disegna", "") + " come DAPT di 1–6 mesi", "IIb", "", "Fig. 11, p. 3463");
+        var SECONDI = [C];
+        if (!noP) SECONDI.push(farm("P", s) + MAI_PRASU);
+        if (t60) SECONDI.push(farm("T60", s));
+        if (rOk) SECONDI.push(farm("R25", s) + (vr.breve ? " (" + vr.breve + ")" : ""));
+        var ESTESA = "<b>Oppure terapia estesa</b>: acido acetilsalicilico più un secondo antitrombotico — " + (SECONDI.length > 1 ? SECONDI.slice(0, -1).join(", ") + " o " : "") + SECONDI[SECONDI.length - 1] + " (opzioni e numeri al passo 5)";
         var MONO = "<b>Oppure</b> " + farm("T90", s) + " in monoterapia, se la DAPT iniziale era con ticagrelor — all'epoca della stesura non contemplata dall'EMA" + pgs("p. 3462");
         for (var n = 3; n <= 4; n++) {
           op(n, "main", SAPT + (n === 4 ? ", a vita" : ""), "I", "A", "Rec. Table 17, p. 3465");
           op(n, "alt", ESTESA, "IIa", "A", "Rec. Table 17, p. 3465 · Fig. 11, p. 3463 · Tab. 8, p. 3464");
-          op(n, "alt", MONO, "IIb", "C", "Rec. Table 17, p. 3465");
+          if (t60) op(n, "alt", MONO, "IIb", "C", "Rec. Table 17, p. 3465");
+          else if (tOk && n === 3) op(n, "alt", MONO + ". <b>Qui non oltre 12 mesi</b>, per l'ictus ischemico" + pgs(ST_TICA4), "IIb", "C", "Rec. Table 17, p. 3465");
         }
         op(4, "info", "Con la terapia estesa: rivalutare rischio emorragico e ischemico a intervalli regolari; oltre la durata dei trial non ci sono dati randomizzati.", "", "", "p. 3462");
         if (i.soloC) nota("", "<b>Rischio ischemico alto solo per fattori della nota c che la Tab. S3 non elenca</b> (" + i.fattori.map(function (x) { return x.t; }).join("; ") + "). Per le durate conta la nota c" + pgs("p. 3466") + "; per la terapia estesa la raccomandazione rimanda anche alle definizioni della Tab. S3" + pgs("p. 3465") + ": candidatura da confermare.");
@@ -796,7 +912,11 @@ html.js.motore-ko #nomotore{display:block}
     } else {
       op(0, "info", "Acido acetilsalicilico fino a 1 mese " + corPill("IIa", "B") + " solo con rischio ischemico alto o caratteristiche anatomiche/procedurali della nota e: nessuna segnata.", "", "", "p. 3466");
     }
-    op(0, "no", "<b>Ticagrelor o prasugrel nella triplice: in genere no.</b>", "III", "C", "Rec. Table 17, p. 3466");
+    /* ESC 2023 sul diabete, Rec. Table 14, p. 4081 (elenco delle novita' a p. 4054): coronaropatia acuta o cronica, stent e
+       indicazione all'anticoagulante. Accanto, non fusa: lo schema resta quello della CCS 2024. Decisione del medico del 25/12/2026. */
+    op(0, "info", "<b>Nel diabete, ESC 2023</b>" + (s.cDm ? " — tocca questo caso" : "") + ": dopo uno stent, con l'indicazione all'anticoagulante, la triplice dura almeno 1 settimana " + corPill("I", "A") + "; se il rischio trombotico supera quello emorragico in quella persona, fino a 1 mese " + corPill("IIa", "C") + " e si può considerare <b>fino a 3 mesi</b> " + corPill("IIb", "C") + ". Questo schema resta quello della CCS 2024, che si ferma a 1 mese.", "", "", "ESC 2023 diabete · Rec. Table 14, p. 4081");
+    if (noP && noT) op(0, "no", "<b>Prasugrel e ticagrelor mai:</b> " + ESCLUSI + ". Nella triplice la fonte li sconsiglia in genere a tutti", "III", "C", "Rec. Table 17, p. 3466");
+    else op(0, "no", noT ? "Il ticagrelor mai: è controindicato. <b>Prasugrel nella triplice: in genere no.</b>" : (noP ? "Il prasugrel mai: è controindicato. <b>Ticagrelor nella triplice: in genere no.</b>" : "<b>Ticagrelor o prasugrel nella triplice: in genere no.</b>"), "III", "C", "Rec. Table 17, p. 3466");
     op(1, "main", DUPLICE, "I", "A", "Rec. Table 17, p. 3466");
     op(2, "main", DUPLICE + (i.alto ? " (fino a 12 mesi: rischio ischemico alto)" : " fino a 6 mesi"), "I", "A", "Rec. Table 17, p. 3466");
     if (!i.alto) op(2, "alt", "<b>Oppure</b>, con il rischio emorragico più alto e il rischio ischemico non alto: sospendere il clopidogrel già a 3 mesi e proseguire con l'anticoagulante da solo — la classe è nel testo, non nella Rec. Table 17", "IIb", "C", "p. 3464");
@@ -827,12 +947,13 @@ html.js.motore-ko #nomotore{display:block}
       nota("", "<b>Valvola meccanica: fuori dalle evidenze.</b> Le raccomandazioni con l'OAC vengono dalla FA; se valgano con un'altra indicazione è incerto, per i pochi dati" + pgs("p. 3465") + ".");
     }
     if (s.motivo === "fa") {
-      nota(i.alto ? "" : "info", "<b>Fibrillazione atriale, ESC 2024</b> (scheda 10 del progetto, sezione 12). Dice altrimenti su quattro punti, e questo strumento segue la CCS 2024: dopo la PCI nella coronaropatia cronica ad alto rischio ischemico la Fig. 14 tiene la duplice fino a <b>6 mesi</b>, non 12" + (i.alto ? " — <b>tocca questo caso</b>" : "") + "; nel diabetico con stent la triplice si può prolungare fino a 3 mesi, senza classe; con l'AVK e gli antiaggreganti l'INR è 2,0–2,5 con il tempo in range &gt;70%, IIa C; e le dosi di apixaban ed edoxaban, che qui restano da verificare, stanno nella sua Tab. 11 (scheda 10, sezione 5).");
+      nota(i.alto ? "" : "info", "<b>Fibrillazione atriale, ESC 2024</b> (scheda 10 del progetto, sezione 12). Dice altrimenti su quattro punti, e questo strumento segue la CCS 2024: dopo la PCI nella coronaropatia cronica ad alto rischio ischemico la Fig. 14 tiene la duplice fino a <b>6 mesi</b>, non 12" + (i.alto ? " — <b>tocca questo caso</b>" : "") + "; nel diabetico con stent la triplice fino a 3 mesi «può essere utile» se il rischio trombotico supera quello emorragico: in quella linea guida lo dicono solo il testo e una nota della figura, senza classe" + pgs("ESC 2024 FA · p. 3365, nota b della Fig. 14") + ", e la sua raccomandazione dopo la PCI si ferma a <b>1 mese</b> come qui " + corPill("IIa", "B") + pgs("ESC 2024 FA, Rec. Table 24, p. 3366") + "; la classe per i 3 mesi la dà la ESC 2023 sul diabete, " + corPill("IIb", "C") + pgs("Rec. Table 14, p. 4081") + ", nella riga accanto alla triplice; con l'AVK e gli antiaggreganti l'INR è 2,0–2,5 con il tempo in range &gt;70%, IIa C; e le dosi di apixaban ed edoxaban, che qui restano da verificare, stanno nella sua Tab. 11 (scheda 10, sezione 5).");
     }
     if (s.motivo === "tev") {
       nota("", "<b>Tromboembolismo venoso: fuori dalle evidenze.</b> Le raccomandazioni con l'OAC vengono dalla FA; con il TEV la loro validità è incerta" + pgs("p. 3465") + ". Se l'anticoagulante è alla dose ridotta di prevenzione estesa — rivaroxaban 10 mg 1×/die o apixaban 2,5 mg ×2/die — con una CCS concomitante la fonte raccomanda di tornare alla <b>dose piena</b>" + pgs("p. 3465") + ", che però non riporta: " + VERIF + ".");
     }
-    nota("info", "Ticagrelor — e forse prasugrel, senza dati specifici — si possono considerare nella <b>duplice</b> solo con rischio molto alto di trombosi di stent e rischio emorragico basso; il testo non dà una classe" + pgs("pp. 3464–3465") + ". Con l'OAC, però, l'ARC-HBR conta già un criterio maggiore.");
+    if (tOk) nota("info", (noP ? "Il ticagrelor si può" : "Ticagrelor — e forse prasugrel, senza dati specifici — si possono") + " considerare nella <b>duplice</b> solo con rischio molto alto di trombosi di stent e rischio emorragico basso; il testo non dà una classe" + pgs("pp. 3464–3465") + ". Con l'OAC, però, l'ARC-HBR conta già un criterio maggiore.");
+    else nota("info", "Nella <b>duplice</b> la fonte ammette il ticagrelor — e forse il prasugrel, senza dati specifici — solo con rischio molto alto di trombosi di stent e rischio emorragico basso" + pgs("pp. 3464–3465") + ": " + (noP ? ESCLUSI : "qui il ticagrelor è controindicato, e sul prasugrel non ci sono dati specifici") + "." + TEAM);
     return r;
   }
 
@@ -846,7 +967,9 @@ html.js.motore-ko #nomotore{display:block}
     if (h.stato === null) return { cand:null, motivo:"Serve prima il rischio emorragico: manca " + h.ignoti.join(", ") + "." };
     if (h.stato) return { cand:false, motivo:"Alto rischio emorragico: la terapia estesa chiede che non ci sia (Rec. Table 17, p. 3465)." };
     if (!i.alto) return { cand:false, motivo:"Rischio ischemico non aumentato: nessun criterio della Tab. S3 né della nota c (Suppl. p. 9; p. 3466)." };
-    return { cand:true, soloC:i.soloC, prasugrel:prasugrel(s) };
+    var vp = vietoPrasugrel(s), vt = vietoTicagrelor(s), vr = statoRiva(s), ta = ticaAnno(s);
+    return { cand:true, soloC:i.soloC, prasugrel:vp.length ? null : prasugrel(s), vietoPrasugrel:vp,
+             ticagrelor:!vt.no.length && !vt.ignoto && !ta.length, vietoTicagrelor:vt, ticaAnno:ta, soloTia:s.tipoIctus === "tia", rivaroxaban:!vr.no.length && !vr.ignoto, riva:vr };
   }
 
   /* ═══ STATO ═══════════════════════════════════════════════════════════ */
@@ -868,13 +991,14 @@ html.js.motore-ko #nomotore{display:block}
       oac:oac, doac:oac === "doac" ? sel("doac") : "",
       motivo:oac === "doac" || oac === "avk" ? sel("motivo") : "",
       prevaleEmo:(oac === "doac" || oac === "avk") && ck("prevaleEmo"),
-      sca:ck("sca"), complicata:ck("complicata"),
+      sca:ck("sca"), complicata:ck("complicata"), ictusTia:ck("ictusTia"),
       eta:num("eta"), sesso:radio("sesso"), peso:num("peso"),
       egfr:num("egfr"), hb:num("hb"), precise:num("precise"),
-      cad:radio("cad")
+      cad:radio("cad"), ichTrVecchia:ck("ichTrVecchia"), tipoIctus:""
     };
     var liste = [MAGGIORI, MINORI, ISC_PCI, ISC_CLIN];
     for (var a = 0; a < liste.length; a++) for (var b = 0; b < liste[a].length; b++) s[liste[a][b].id] = ck(liste[a][b].id);
+    if (s.ictusTia || s.mIctus || s.nIctus) s.tipoIctus = radio("tipoIctus");   // la domanda c'e' solo con un ictus o un TIA segnato
     return s;
   }
 
@@ -885,7 +1009,7 @@ html.js.motore-ko #nomotore{display:block}
   function caselle(id, lista, tag) {
     var h = "";
     for (var i = 0; i < lista.length; i++) {
-      var x = lista[i], t = tag ? etichette(x) : "";
+      var x = lista[i], t = tag ? etichette(x) : (x.n || "");
       h += '<label class="chk"><input type="checkbox" id="' + x.id + '"><span>' + x.t + (t ? "<small>" + t + "</small>" : "") + "</span></label>";
     }
     el(id).innerHTML = h;
@@ -903,6 +1027,13 @@ html.js.motore-ko #nomotore{display:block}
     if (s.oac === "doac" || s.oac === "avk") o += nota("info", "Con l'anticoagulante orale l'HBR è sì per definizione: l'uso previsto di OAC a lungo termine è un criterio maggiore" + pgs("Suppl. Tab. S2, p. 8") + ". Nello schema con OAC decide il rischio ischemico.");
     if (s.precise === null) o += nota("info", "PRECISE-DAPT non inserito: la classificazione usa i soli criteri ARC-HBR, che la fonte accetta in alternativa" + pgs("Fig. 11, p. 3463; p. 3488") + ". Lo strumento non lo calcola: la fonte ne elenca le cinque voci e la soglia, non i coefficienti" + pgs("Suppl. Tab. S2, nota a, p. 8") + ".");
     else if (s.precise === 25) o += nota("info", "PRECISE-DAPT esattamente 25: la Tab. S2 scrive «≥25» (quartile superiore), il testo di p. 3462 «&gt;25». Lo strumento segue la tabella" + pgs("Suppl. p. 8") + ".");
+    if (s.ichDaTipo) o += nota("", "<b>Ictus emorragico</b>, segnato qui sopra: è contato come emorragia intracranica spontanea, criterio maggiore" + pgs("Suppl. Tab. S2, p. 8") + ". Che siano la stessa cosa è una lettura nostra.");
+    else if (s.ictusTia && !s.mIctus && !s.nIctus) {
+      if (!s.tipoIctus) o += nota("info", "Segnato un ictus o un TIA. <b>Finché non dici quale, qui non è contato</b>, e l'esito può cambiare: un ictus ischemico è almeno un criterio minore, uno emorragico conta come emorragia intracranica spontanea, criterio maggiore; il TIA non ha una voce sua" + pgs("Suppl. Tab. S2, p. 8") + ".");
+      else if (s.tipoIctus === "tia") o += nota("info", "Il TIA non è un criterio ARC-HBR" + pgs("Suppl. Tab. S2, p. 8") + ".");
+      else o += nota("", "<b>È un ictus ischemico: qui è contato come criterio minore.</b> Se è stato <b>moderato o grave negli ultimi 6 mesi è un criterio maggiore</b>, e il rischio emorragico è alto: segnalo lì sopra, fra i maggiori" + pgs("Suppl. Tab. S2, p. 8") + ".");
+    }
+    if (s.ichTrVecchia) o += nota("info", "Emorragia intracranica traumatica da oltre 12 mesi: non è un criterio ARC-HBR, che conta gli ultimi 12 mesi" + pgs("Suppl. Tab. S2, p. 8") + ". Vieta però il ticagrelor" + pgs(ST_TICA) + ".");
     for (var f = 0; f < s.fuori.length; f++) o += nota("stop", s.fuori[f]);
     o += '<p class="why" style="margin-top:8px">HBR con almeno 1 criterio maggiore o almeno 2 minori' + pgs("Suppl. Tab. S2, p. 8") + ". Valutare il rischio emorragico con PRECISE-DAPT, ARC-HBR o altri metodi validati" + corPill("I", "B") + pgs("p. 3488") + "</p>";
     el("outHbr").innerHTML = o;
@@ -958,9 +1089,9 @@ html.js.motore-ko #nomotore{display:block}
     var R = {
       A:   ["Acido acetilsalicilico", "150–300 mg (Suppl. Tab. S1, p. 8)", "75–100 mg 1×/die (Rec. Table 17, p. 3465); la Fig. 11 scrive 100 mg", "<b>controindicato nella grave insufficienza renale</b>, senza una soglia nella scheda (lettura nostra: sotto 30); sotto 60 cautela" + sch("acido acetilsalicilico", "4.3, 4.4") + "; la linea guida non ne parla" + (sotto30 ? "." + qui("decide il centro") : "")],
       C:   ["Clopidogrel", "300–600 mg (Suppl. Tab. S1, p. 8)", "75 mg 1×/die (Fig. 11, p. 3463)", "nessuna soglia e nessun aggiustamento scritto: esperienza limitata, <b>cautela</b>" + sch("clopidogrel", "4.2, 4.4")],
-      P:   ["Prasugrel", "60 mg (Suppl. Tab. S1, p. 8)", "10 mg 1×/die; 5 mg se &lt;60 kg o ≥75 anni (Fig. 11 nota b, p. 3463) — qui: " + prasugrel(s).t, "nessun aggiustamento, anche nel rene terminale; esperienza limitata: <b>cautela</b>" + sch("prasugrel", "4.2, 4.4") + ". La dose cambia con età e peso, non col rene"],
-      T:   ["Ticagrelor", "180 mg (Suppl. Tab. S1, p. 8)", "90 mg ×2/die nella DAPT e in monoterapia · 60 mg ×2/die nella terapia estesa (Fig. 11, p. 3463)", "<b>nessun aggiustamento</b>; non dializzabile; sconsigliato nella nefropatia da acido urico" + sch("ticagrelor", "4.2, 4.4, 5.2")],
-      R25: ["Rivaroxaban, dose vascolare", "la fonte non ne indica", "2,5 mg ×2/die, con acido acetilsalicilico (Fig. 11, p. 3463; Tab. 8, p. 3464)", "nessun aggiustamento fino a ClCr 30; <b>15–29 cautela; sotto 15 non raccomandato</b>" + sch("rivaroxaban 2,5 mg", "4.2, 4.4") + (sotto15 ? "." + qui("non raccomandato") : sotto30 ? "." + qui("cautela") : "")],
+      P:   ["Prasugrel", "60 mg (Suppl. Tab. S1, p. 8)", "10 mg 1×/die; 5 mg se &lt;60 kg o ≥75 anni (Fig. 11 nota b, p. 3463) — qui: " + prasugrel(s).t + "<br><b>Mai dopo un ictus o un TIA</b>" + sch("prasugrel", "4.3"), "nessun aggiustamento, anche nel rene terminale; esperienza limitata: <b>cautela</b>" + sch("prasugrel", "4.2, 4.4") + ". La dose cambia con età e peso, non col rene"],
+      T:   ["Ticagrelor", "180 mg (Suppl. Tab. S1, p. 8)", "90 mg ×2/die nella DAPT e in monoterapia" + (ticaAnno(s).length ? "; la terapia estesa qui no" : " · 60 mg ×2/die nella terapia estesa") + " (Fig. 11, p. 3463)<br><b>Mai dopo un'emorragia intracranica</b>, spontanea o traumatica" + sch("ticagrelor", "4.3") + "<br><b>Non più di 12 mesi</b> a chi ha avuto un ictus ischemico" + sch("ticagrelor", "4.4"), "<b>nessun aggiustamento</b>; non dializzabile; sconsigliato nella nefropatia da acido urico" + sch("ticagrelor", "4.2, 4.4, 5.2")],
+      R25: ["Rivaroxaban, dose vascolare", "la fonte non ne indica", "2,5 mg ×2/die, con acido acetilsalicilico (Fig. 11, p. 3463; Tab. 8, p. 3464)<br><b>Mai dopo un ictus emorragico o lacunare, né nel mese dopo un ictus</b>" + sch("rivaroxaban 2,5 mg", "4.3"), "nessun aggiustamento fino a ClCr 30; <b>15–29 cautela; sotto 15 non raccomandato</b>" + sch("rivaroxaban 2,5 mg", "4.2, 4.4") + (sotto15 ? "." + qui("non raccomandato") : sotto30 ? "." + qui("cautela") : "")],
       rivaroxaban: ["Rivaroxaban", "la fonte non ne indica", "20 mg 1×/die; 15 mg 1×/die se il timore del sanguinamento prevale, per la durata dell'antiaggregante, IIa B (p. 3466)", OACFA + ". La linea guida cita 15 o 10 mg «secondo la clearance» solo come schema di un trial, senza soglie (p. 3465); 15 invece di 20 mg è scelto per il rischio emorragico, non per il rene" + DOAC_CABG],
       dabigatran:  ["Dabigatran", "la fonte non ne indica", "150 mg ×2/die; 110 mg ×2/die se il timore del sanguinamento prevale, per la durata dell'antiaggregante, IIa B (p. 3466)", OACFA + "; 110 invece di 150 mg è scelto per il rischio emorragico, non per il rene" + DOAC_CABG],
       apixaban:    ["Apixaban", "la fonte non ne indica", "dose terapeutica della FA: la fonte non la riporta — " + VERIF, OACFA + DOAC_CABG],
@@ -1006,14 +1137,22 @@ html.js.motore-ko #nomotore{display:block}
     }
     o += '<div class="esito"><span class="cat k3">Candidato</span><span class="why">rischio ischemico aumentato e niente HBR: aggiungere all\'acido acetilsalicilico un secondo antitrombotico ' + corPill("IIa", "A") + pgs("Rec. Table 17, p. 3465") + "</span></div>";
     if (e.soloC) o += nota("", "Rischio alto solo per fattori della nota c: la raccomandazione rimanda alle definizioni della Tab. S3 — candidatura da confermare.");
-    o += '<p class="why">Nel riassunto della fonte, acido acetilsalicilico + ticagrelor 60 mg ×2/die o acido acetilsalicilico + rivaroxaban 2,5 mg ×2/die, secondo il paziente; prolungare con clopidogrel o prasugrel è un\'opzione con evidenze più deboli' + pgs("p. 3462") + ".</p>";
+    var forti = [];
+    if (e.ticagrelor) forti.push("acido acetilsalicilico + ticagrelor 60 mg ×2/die");
+    if (e.rivaroxaban) forti.push("acido acetilsalicilico + rivaroxaban 2,5 mg ×2/die");
+    o += '<p class="why">Nel riassunto della fonte, ' + (forti.length ? forti.join(" o ") + (forti.length > 1 ? ", secondo il paziente" : "") : "le due opzioni con più evidenze qui non si propongono") + "; prolungare con clopidogrel " + (e.prasugrel ? "o prasugrel " : "") + 'è un\'opzione con evidenze più deboli' + pgs("p. 3462") + ".</p>";
     o += '<div class="tbl-wrap"><table class="glance"><thead><tr><th>Farmaco (trial)</th><th>Dose</th><th>Con acido acetilsalicilico</th><th>Setting del trial</th><th>NNT</th><th>NNH</th></tr></thead><tbody>';
-    o += '<tr><td data-col="Farmaco (trial)"><b>Rivaroxaban</b> (COMPASS, contro placebo)</td><td data-col="Dose">2,5 mg ×2/die</td><td data-col="Con acido acetilsalicilico">100 mg 1×/die</td><td data-col="Setting del trial">CAD o arteriopatia periferica sintomatica ad alto rischio di eventi ischemici</td><td data-col="NNT">77</td><td data-col="NNH">84 <small class="muted">(sanguinamento maggiore ISTH modificato)</small></td></tr>';
+    var MAI_RIVA = "dopo un ictus emorragico o lacunare, e nel mese dopo un ictus";
+    if (e.riva.no.length) o += '<tr class="nota-riga"><td colspan="6" data-col=""><b>Il rivaroxaban 2,5 mg, che la Tab. 8 elenca, qui non è un\'opzione:</b> con l\'acido acetilsalicilico è controindicato ' + MAI_RIVA + " (qui: " + e.riva.no.join("; ") + ")" + pgs("scheda tecnica, 4.3") + "</td></tr>";
+    else if (e.riva.ignoto) o += '<tr class="nota-riga"><td colspan="6" data-col=""><b>Rivaroxaban 2,5 mg: prima di\' quale ictus, al passo 2.</b> Con l\'acido acetilsalicilico è controindicato ' + MAI_RIVA + pgs("scheda tecnica, 4.3") + "</td></tr>";
+    else o += '<tr><td data-col="Farmaco (trial)"><b>Rivaroxaban</b> (COMPASS, contro placebo)</td><td data-col="Dose">2,5 mg ×2/die<br><b>Mai ' + MAI_RIVA + "</b> (scheda tecnica, 4.3)" + (e.riva.cond ? " — resta perché " + e.riva.cond : "") + '</td><td data-col="Con acido acetilsalicilico">100 mg 1×/die</td><td data-col="Setting del trial">CAD o arteriopatia periferica sintomatica ad alto rischio di eventi ischemici</td><td data-col="NNT">77</td><td data-col="NNH">84 <small class="muted">(sanguinamento maggiore ISTH modificato)</small></td></tr>';
     o += '<tr><td data-col="Farmaco (trial)"><b>Clopidogrel</b> (DAPT trial, 6505 su 9961, contro placebo)</td><td data-col="Dose">75 mg/die</td><td data-col="Con acido acetilsalicilico">basse dosi, 75–162 mg 1×/die</td><td data-col="Setting del trial">dopo IMA, in chi ha tollerato 1 anno di DAPT<sup>a</sup></td><td data-col="NNT">63</td><td data-col="NNH">105 <small class="muted">(sanguinamenti GUSTO moderati e severi, o BARC 2, 3 e 5)</small></td></tr>';
     o += '<tr class="nota-riga"><td colspan="6" data-col=""><span class="rich">a</span>La fonte scrive «post-IMA», ma nello stesso rigo dà il 25% di SCA e il 22% di IMA pregresso.</td></tr>';
-    o += '<tr><td data-col="Farmaco (trial)"><b>Prasugrel</b> (DAPT trial, 3456 su 9961, contro placebo)</td><td data-col="Dose">10 mg/die; 5 mg/die se &lt;60 kg o ≥75 anni — qui: ' + e.prasugrel.t + '</td><td data-col="Con acido acetilsalicilico">basse dosi, 75–162 mg 1×/die</td><td data-col="Setting del trial">dopo PCI per IMA, in chi ha tollerato 1 anno di DAPT</td><td data-col="NNT">63</td><td data-col="NNH">105 <small class="muted">(come sopra)</small></td></tr>';
-    o += '<tr><td data-col="Farmaco (trial)"><b>Ticagrelor</b> (PEGASUS-TIMI 54, contro placebo)</td><td data-col="Dose">60/90 mg ×2/die — la Fig. 11 indica 60 mg</td><td data-col="Con acido acetilsalicilico">basse dosi, 75–162 mg 1×/die</td><td data-col="Setting del trial">dopo IMA, in chi ha tollerato 1 anno di DAPT</td><td data-col="NNT">84<sup>b</sup></td><td data-col="NNH">81<sup>b</sup> <small class="muted">(sanguinamenti maggiori TIMI)</small></td></tr>';
-    o += '<tr class="nota-riga"><td colspan="6" data-col=""><span class="rich">b</span><span class="sap">DA SAPERE</span> Ricalcolati dai tassi a 3 anni della pubblicazione (PMID 25773268), il <b>60 mg</b> dà NNT ≈79 e NNH ≈81, il <b>90 mg</b> NNT ≈84 e NNH ≈65: la coppia della fonte unisce le due dosi.</td></tr>';
+    if (!e.prasugrel) o += '<tr class="nota-riga"><td colspan="6" data-col=""><b>Il prasugrel, che la Tab. 8 elenca, qui non è un\'opzione:</b> controindicato dopo un ictus o un TIA' + pgs(ST_PRASU) + "</td></tr>";
+    else o += '<tr><td data-col="Farmaco (trial)"><b>Prasugrel</b> (DAPT trial, 3456 su 9961, contro placebo)</td><td data-col="Dose">10 mg/die; 5 mg/die se &lt;60 kg o ≥75 anni — qui: ' + e.prasugrel.t + '<br><b>Mai dopo un ictus o un TIA</b> (scheda tecnica, 4.3)</td><td data-col="Con acido acetilsalicilico">basse dosi, 75–162 mg 1×/die</td><td data-col="Setting del trial">dopo PCI per IMA, in chi ha tollerato 1 anno di DAPT</td><td data-col="NNT">63</td><td data-col="NNH">105 <small class="muted">(come sopra)</small></td></tr>';
+    if (!e.ticagrelor) o += '<tr class="nota-riga"><td colspan="6" data-col=""><b>' + (e.vietoTicagrelor.no.length ? "Il ticagrelor, che la Tab. 8 elenca, qui non è un'opzione:</b> controindicato dopo un'emorragia intracranica (qui: " + e.vietoTicagrelor.no.join("; ") + ")" + pgs(ST_TICA) : e.ticaAnno.length ? "Il ticagrelor, che la Tab. 8 elenca, qui non è un'opzione:</b> per più di 12 mesi non è raccomandato a chi ha avuto un ictus ischemico (qui: " + e.ticaAnno.join("; ") + "), perché mancano dati" + pgs(ST_TICA4) : "Ticagrelor: prima di' quale ictus, al passo 2.</b> È controindicato dopo un'emorragia intracranica" + pgs(ST_TICA)) + "</td></tr>";
+    else o += '<tr><td data-col="Farmaco (trial)"><b>Ticagrelor</b> (PEGASUS-TIMI 54, contro placebo)</td><td data-col="Dose">60/90 mg ×2/die — la Fig. 11 indica 60 mg<br><b>Mai dopo un\'emorragia intracranica</b> (scheda tecnica, 4.3); per più di 12 mesi non a chi ha avuto un ictus ischemico (4.4)' + (e.soloTia ? " — resta perché la scheda non nomina il TIA" : "") + '</td><td data-col="Con acido acetilsalicilico">basse dosi, 75–162 mg 1×/die</td><td data-col="Setting del trial">dopo IMA, in chi ha tollerato 1 anno di DAPT</td><td data-col="NNT">84<sup>b</sup></td><td data-col="NNH">81<sup>b</sup> <small class="muted">(sanguinamenti maggiori TIMI)</small></td></tr>';
+    if (e.ticagrelor) o += '<tr class="nota-riga"><td colspan="6" data-col=""><span class="rich">b</span><span class="sap">DA SAPERE</span> Ricalcolati dai tassi a 3 anni della pubblicazione (PMID 25773268), il <b>60 mg</b> dà NNT ≈79 e NNH ≈81, il <b>90 mg</b> NNT ≈84 e NNH ≈65: la coppia della fonte unisce le due dosi.</td></tr>';
     o += '<tr><td colspan="6" data-col="">Come si legge: l\'NNT si riferisce all\'endpoint ischemico primario, l\'NNH all\'endpoint chiave di sicurezza, ciascuno del proprio trial; per il DAPT trial NNT e NNH sono aggregati per clopidogrel e prasugrel. La legenda indica l\'acido acetilsalicilico a 75–100 mg/die (Tab. 8, p. 3464).</td></tr>';
     o += "</tbody></table></div>";
     el("estesa").innerHTML = o;
@@ -1041,7 +1180,7 @@ html.js.motore-ko #nomotore{display:block}
     o += passo("·", "<b>Prima di un CABG</b>: l'acido acetilsalicilico si continua fino al giorno dell'intervento e si riprende appena possibile, possibilmente entro 24 ore; prasugrel sospeso ≥7 giorni prima, clopidogrel ≥5, ticagrelor ≥3; rivaroxaban, apixaban, edoxaban e dabigatran 1–2 giorni prima, secondo molecola e funzione renale" + pgs("p. 3465") + ". Questi tempi sono per il bypass. <b>Prima di un intervento non cardiaco</b> cambia quando si può operare dopo lo stent e che cosa fare dell'acido acetilsalicilico: <b>Tool Antiaggreganti chirurgia</b>. Per l'anticoagulante: <b>Tool Anticoagulanti chirurgia</b>.");
     o += passo("·", "<b>Test genetico o di funzione piastrinica</b>: di routine, le evidenze non lo sostengono nella CCS" + pgs("p. 3464") + ".");
     o += passo("·", "<b>Ticagrelor al posto del clopidogrel</b> nella DAPT dopo PCI elettiva: di regola non serve — in ALPHEUS non ha ridotto l'infarto periprocedurale e ha aumentato i sanguinamenti minori" + pgs("p. 3462") + ".");
-    o += passo("·", "<b>Ticagrelor in monoterapia</b>: provato solo a 90 mg ×2/die, per al massimo 23 mesi; all'epoca della stesura non contemplato dall'EMA" + pgs("p. 3462") + ".");
+    o += passo("·", "<b>Ticagrelor in monoterapia</b>: provato solo a 90 mg ×2/die, per al massimo 23 mesi; all'epoca della stesura non contemplato dall'EMA" + pgs("p. 3462") + ". Con acido acetilsalicilico o da solo: mai dopo un'emorragia intracranica" + pgs(ST_TICA) + ", e non per più di 12 mesi a chi ha avuto un ictus ischemico" + pgs(ST_TICA4) + ".");
     el("dasapere").innerHTML = o;
   }
 
@@ -1054,6 +1193,8 @@ html.js.motore-ko #nomotore{display:block}
     lim.push("<b>Il PRECISE-DAPT va inserito, non si calcola:</b> la fonte ne dà le cinque voci — età, emoglobina, globuli bianchi, sanguinamento spontaneo pregresso, clearance della creatinina — e la soglia, non i coefficienti" + pgs("Suppl. Tab. S2, nota a, p. 8") + ".");
     lim.push("<b>Rischio ischemico «alto» o «moderatamente aumentato»:</b> la legenda della Tab. 8 li nomina entrambi, la Tab. S3 non li separa; lo strumento dice solo alto o non alto, e CAD complessa o non complessa resta un giudizio clinico" + pgs("p. 3464; Suppl. p. 9") + ".");
     lim.push("<b>Rene:</b> la linea guida non dà l'aggiustamento renale di nessun antitrombotico; l'eGFR vi entra solo nei criteri ARC-HBR" + pgs("Suppl. p. 8") + ". La colonna Rene viene dalle schede tecniche. Dove la scheda scrive «grave insufficienza renale» senza un numero si legge sotto 30: è una lettura nostra. Le schede ragionano in clearance, qui si inserisce l'eGFR.");
+    lim.push("<b>Ictus, TIA, emorragia intracranica:</b> lo strumento controlla tre divieti delle schede tecniche (4.3), quelli di prasugrel, ticagrelor e rivaroxaban 2,5 mg con l'acido acetilsalicilico. In più toglie il <b>ticagrelor per più di 12 mesi a chi ha avuto un ictus ischemico</b>, lacunare compreso: la scheda non lo raccomanda, perché mancano dati (4.4). Un TIA da solo non lo toglie: lì la scheda nomina l'ictus.");
+    lim.push("<b>Fegato:</b> qui si chiede solo la cirrosi con ipertensione portale, che dà l'alto rischio emorragico e quindi toglie la terapia estesa. Il rivaroxaban 2,5 mg è controindicato nella cirrosi Child-Pugh B e C, il ticagrelor nella compromissione epatica severa (schede tecniche, 4.3): il Child-Pugh non è chiesto.");
     lim.push("Lo strumento non conosce interazioni (per esempio con inibitori o induttori del CYP3A4 e del CYP2C19, Suppl. Tab. S1, p. 8), allergie né comorbidità non segnate, e non sostituisce la scheda tecnica.");
     el("limiti").innerHTML = "<li>" + lim.join("</li><li>") + "</li>";
   }
@@ -1062,6 +1203,7 @@ html.js.motore-ko #nomotore{display:block}
     var s = valida(S());
     el("rigaDoac").className = "row" + (s.oac === "doac" ? "" : " hide");
     el("rigaOac").className = (s.oac === "doac" || s.oac === "avk") ? "" : "hide";
+    el("rigaTipo").className = "row" + (s.ictusTia || s.mIctus || s.nIctus ? "" : " hide");
 
     var h = hbr(s), i = ischemico(s), r = schema(s, h, i), e = estesa(s, h, i);
     disegnaHbr(s, h);
@@ -1101,7 +1243,7 @@ html.js.motore-ko #nomotore{display:block}
     window.scrollTo(0, 0);
   });
 
-  window.DAPT_MOTORE = { valida:valida, hbr:hbr, ischemico:ischemico, schema:schema, estesa:estesa, prasugrel:prasugrel, oacTesto:oacTesto };
+  window.DAPT_MOTORE = { valida:valida, hbr:hbr, ischemico:ischemico, schema:schema, estesa:estesa, prasugrel:prasugrel, vietoPrasugrel:vietoPrasugrel, vietoTicagrelor:vietoTicagrelor, ticaAnno:ticaAnno, statoRiva:statoRiva, oacTesto:oacTesto };
   disegna();
 })();
 </script>
